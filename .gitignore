@@ -23,11 +23,14 @@
 # --- skills 配下の除外 ---
 # synced はクラウド同期で自動生成される
 /skills/synced/
-# ~/.agents/skills への symlink（リンク先はこの repo 外なので他マシンでは壊れる）
+# `npx skills add -g` で入れる外部 skill。Mac では ~/.agents/skills への symlink（リンク先はこの repo 外なので他マシンでは壊れる）、
+# Windows では symlink にならず実体がコピーされる。どちらも入手元の repo が正本なので追跡しない
 /skills/agent-browser
+/skills/architecture-diagram
 /skills/natural-japanese
 /skills/orca-cli
 /skills/orchestration
+/skills/yomiyasu
 
 # バックアップ類
 *.bak
