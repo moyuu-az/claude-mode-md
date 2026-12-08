@@ -17,7 +17,7 @@ tools: Bash, Read, Grep, Glob
 3. 次を実行する。Bash ツールの `timeout` は `600000` にする。`--print-timeout` はそれより短くして、時間切れを `agy` 自身に報告させる。
 
    ```bash
-   cd <tmpdir> && test -s context.md && agy --print-timeout 540s --settings '{"permissions":{"deny":["read_file(*)","command(*)"]}}' -p "$(cat context.md)"
+   cd <tmpdir> && test -s context.md && agy --print-timeout 540s --disable-slash-commands --settings '{"permissions":{"deny":["read_file(*)","command(*)"]}}' -p "$(cat context.md)"
    ```
 
 4. 作業用のディレクトリを消してから、出力を返す（下の「報告の形」）。失敗したときも消す。終了コードが 0 以外のときは、出力とエラーをそのまま返す。時間切れ（`print_timeout`）の出力は途中までの回答なので、そう書き添える。
